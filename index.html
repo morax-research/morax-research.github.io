@@ -55,7 +55,7 @@ nav .btn{min-height:38px;font-size:14px;padding:0 14px}
 </style>
 <nav>
   <a class="brand" href="#top" style="font-family:Poppins,Nunito,sans-serif"><svg width="40" height="28" viewBox="244 304 208 148" aria-hidden="true"><path d="M258 418L290 353L336 439L392 335L438 415" fill="none" stroke="#1d1a16" stroke-width="23" stroke-linejoin="round"/><circle cx="392" cy="335" r="21" fill="#ffe600" stroke="#1d1a16" stroke-width="11"/></svg><span><span style="font-weight:600">Morax</span> <span style="font-weight:300">Research</span></span></a>
-  <div class="links"><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#stocks">Stocks</a><a href="#resources">Resources</a><a href="#how">How it works</a><a class="btn" href="#sealed">Check a trade</a></div>
+  <div class="links"><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#stocks">Stocks</a><a href="#resources">Resources</a><a href="#how">How it works</a><a class="btn" href="#sealed">Proof</a></div>
 </nav>
 <div class="demo" id="demo" hidden><span class="pill" style="background:var(--peach)">Sample data</span> <span class="small">This preview uses two example trades dated 27 Nov 2026 to show how the site works. They are not real trades.</span></div>
 
@@ -107,7 +107,7 @@ nav .btn{min-height:38px;font-size:14px;padding:0 14px}
     <div class="kick" id="tkick">Trades</div>
     <h2>Every trade, 30 days later</h2>
     <p class="mute small">Filled at the official NSE closing price on the trade date. Quantity is the rupee amount divided by that price, rounded down. Costs of <span id="cpct"></span>% per trade come out of cash.</p>
-    <div class="panel scroll"><table class="stack" id="ttab"><thead><tr><th>Date</th><th>Action</th><th>Stock</th><th class="n">Amount</th><th class="n">Quantity</th><th class="n">NSE close</th><th>Check</th></tr></thead><tbody></tbody></table></div>
+    <div class="panel scroll"><table class="stack" id="ttab"><thead><tr><th>Date</th><th>Action</th><th>Stock</th><th class="n">Amount</th><th class="n">Quantity</th><th class="n">NSE close</th><th>Proof</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
@@ -123,19 +123,17 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <section class="band" id="sealed">
   <div class="wrap">
     <div class="kick">Sealed log</div>
-    <h2>Proof we didn't pick winners later</h2>
-    <p class="mute small" style="max-width:70ch">On each trade day we post a SHA-256 code of the trade line before the market closes. The line itself appears 30 days later. Change one letter and the code no longer matches.</p>
+    <h2>We can't change a trade later</h2>
+    <p class="mute small" style="max-width:70ch">We lock each trade on the day by posting its code. We open it 30 days later, and the page checks by itself that it was not changed.</p>
     <div class="ver">
       <div class="panel scroll"><table class="stack" id="stab"><thead><tr><th>Trade date</th><th>Code</th><th>Status</th></tr></thead><tbody></tbody></table></div>
-      <div class="panel">
-        <h3>Check a trade yourself</h3>
+      <details class="panel"><summary style="cursor:pointer;font-weight:700">Check it yourself</summary>
         <p class="small mute">Paste a revealed trade line. Your browser works out its code and looks for it in the log. Nothing is sent anywhere.</p>
         <label for="vline" class="small" style="font-weight:600">Trade line</label>
         <textarea id="vline" spellcheck="false" placeholder="DATE|BUY|TICKER|INR AMOUNT|secret"></textarea>
         <div style="margin-top:12px"><button class="btn" id="vbtn">Check code</button></div>
         <div id="vres" aria-live="polite"></div>
-        <p class="small mute" style="margin-bottom:0">Any SHA-256 tool gives the same answer, for example <code>echo -n "line" | sha256sum</code>.</p>
-      </div>
+        <p class="small mute" style="margin-bottom:0">Any SHA-256 tool gives the same answer, for example <code>echo -n "line" | sha256sum</code>.</p></details>
     </div>
   </div>
 </section>
@@ -257,11 +255,17 @@ function tables(){
   $('hnote').textContent=held.length?`Revealed positions at the NSE close on ${fmt(D.pricesDate)}. Trades from the last ${D.delayDays} days are sealed and not shown here.`:'No positions revealed yet. The first trades appear 30 days after they are made.';
   $('htab').tBodies[0].innerHTML=held.length?held.map(p=>{const px=D.prices[p.t],avg=p.cost/p.qty,g=(px/avg-1)*100,w=p.qty*px/total*100;
     return `<tr><td><a href="#stock-${esc(p.t.toLowerCase())}">${esc(p.name)}</a></td><td>${esc(st[p.t]?.bucket??'')}</td><td class="n">${p.qty.toLocaleString('en-IN')}</td><td class="n">${inr(avg,2)}</td><td class="n">${inr(px,2)}</td><td class="n ${cls(g)}">${pct(g)}</td><td class="n">${w.toFixed(1)}%</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">Nothing revealed yet.</td></tr>`;
-  $('ttab').tBodies[0].innerHTML=T.length?T.map((t,i)=>`<tr><td>${esc(fmt(t.d))}</td><td>${esc(t.act)}</td><td><a href="#stock-${esc(t.t.toLowerCase())}">${esc(t.name)}</a></td><td class="n">${inr(t.amt)}</td><td class="n">${Number(t.qty).toLocaleString('en-IN')}</td><td class="n">${inr(t.price,2)}</td><td><button class="btn ghost" style="min-height:36px;padding:0 12px;font-size:13px" data-i="${i}">Check</button></td></tr>`).join(''):`<tr><td colspan="7" class="mute">No trades revealed yet.</td></tr>`;
+  $('ttab').tBodies[0].innerHTML=T.length?T.map((t,i)=>`<tr><td>${esc(fmt(t.d))}</td><td>${esc(t.act)}</td><td><a href="#stock-${esc(t.t.toLowerCase())}">${esc(t.name)}</a></td><td class="n">${inr(t.amt)}</td><td class="n">${Number(t.qty).toLocaleString('en-IN')}</td><td class="n">${inr(t.price,2)}</td><td id="v${i}">Checking…</td></tr>`).join(''):`<tr><td colspan="7" class="mute">No trades revealed yet.</td></tr>`;
+  const link=s=>/^https:\/\/(x|twitter)\.com\//.test(s?.x||'')?` <a class="small" href="${esc(s.x)}" target="_blank" rel="noopener">See proof</a>`:'';
+  T.forEach((t,i)=>sha(t.line).then(c=>{
+    const f=t.line.split('|'),s=D.sealed.find(x=>x.code===c&&x.d===t.d);
+    const good=s&&f[0]===t.d&&f[1]===t.act&&f[2]===t.t&&f[3]==='INR '+t.amt;
+    $('v'+i).innerHTML=good?`<span class="ok">${link(s)?'✓ Verified':'✓ Code matches'}</span>${link(s)}`:'<span class="wait">✗ Does not match</span>';
+  }));
   const revealed=new Set();
   Promise.all(T.map(t=>sha(t.line).then(c=>revealed.add(c)))).then(()=>{
     $('stab').tBodies[0].innerHTML=D.sealed.length?D.sealed.map(s=>{const r=revealed.has(s.code);const due=addDays(s.d,D.delayDays);
-      return `<tr><td>${esc(fmt(s.d))}</td><td><code>${esc(s.code)}</code></td><td>${r?'<span class="ok">Revealed · matches</span>':'<span class="wait">Sealed until '+esc(due.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</span>'}</td></tr>`}).join(''):`<tr><td colspan="3" class="mute">No trades sealed yet.</td></tr>`});
+      return `<tr><td>${esc(fmt(s.d))}</td><td><code>${esc(s.code)}</code></td><td>${r?'<span class="ok">✓ Opened, code matches</span>'+link(s):'<span class="wait">Sealed until '+esc(due.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</span>'+link(s)}</td></tr>`}).join(''):`<tr><td colspan="3" class="mute">No trades sealed yet.</td></tr>`});
   $('cards').innerHTML=D.stocks.length?D.stocks.map((s,i)=>`<a href="#stock-${esc(s.t.toLowerCase())}"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="badge" style="background:${bucketBg[s.bucket]||'var(--card)'}">${esc(s.name[0])}</span><span><h3>${esc(s.name)}</h3><span class="s">${esc(s.bucket)} · ${esc(s.sector)}</span></span><span class="go" aria-hidden="true">→</span></a>`).join(''):'<p class="mute" style="margin:0">Thesis pages appear here once trades are revealed.</p>';
 }
 
