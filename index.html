@@ -55,7 +55,7 @@ nav .btn{min-height:38px;font-size:14px;padding:0 14px}
 </style>
 <nav>
   <a class="brand" href="#top" style="font-family:Poppins,Nunito,sans-serif"><svg width="40" height="28" viewBox="244 304 208 148" aria-hidden="true"><path d="M258 418L290 353L336 439L392 335L438 415" fill="none" stroke="#1d1a16" stroke-width="23" stroke-linejoin="round"/><circle cx="392" cy="335" r="21" fill="#ffe600" stroke="#1d1a16" stroke-width="11"/></svg><span><span style="font-weight:600">Morax</span> <span style="font-weight:300">Research</span></span></a>
-  <div class="links"><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#stocks">Stocks</a><a href="#how">How it works</a><a class="btn" href="#sealed">Check a trade</a></div>
+  <div class="links"><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#stocks">Stocks</a><a href="#resources">Resources</a><a href="#how">How it works</a><a class="btn" href="#sealed">Check a trade</a></div>
 </nav>
 <div class="demo" id="demo" hidden><span class="pill" style="background:var(--peach)">Sample data</span> <span class="small">This preview uses two example trades dated 27 Nov 2026 to show how the site works. They are not real trades.</span></div>
 
@@ -163,6 +163,15 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .steps .panel h3{margin-bottom:.3em}
 .steps .panel p{margin:0}
 </style>
+<section class="band" id="resources">
+  <div class="wrap">
+    <div class="kick">Resources</div>
+    <h2>What we work from</h2>
+    <p class="mute small" style="max-width:70ch">The trackers and company data behind the research.</p>
+    <div class="steps" id="res"></div>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <div class="kick">How it works</div>
@@ -286,6 +295,7 @@ addEventListener('hashchange',route);
 fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;$('demo').hidden=!D.demo;$('cpct').textContent=D.costPct;$('bm').textContent=D.benchmark;
   $('upd').textContent='Last updated '+fmt(D.updated)+'.';
+  $('res').innerHTML=(D.resources||[]).map(r=>`<div class="panel"><h3>${esc(r.title)}</h3><p class="small mute" style="margin-bottom:12px">${esc(r.desc)}</p>${/^https:\/\//.test(r.url)?`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">Open →</a>`:'<span class="pill">Link coming soon</span>'}</div>`).join('');
   hero();tables();route();
   const ro=new ResizeObserver(draw);ro.observe($('svg'));
 }).catch(()=>{$('lede').textContent='Could not load the portfolio data. Please refresh.'});

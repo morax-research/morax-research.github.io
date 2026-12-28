@@ -13,5 +13,17 @@
  "series": [],
  "sealed": [],
  "trades": [],
- "stocks": []
+ "stocks": [],
+ "resources": [
+  {
+   "title": "Macro tracker",
+   "desc": "The economy numbers we follow: growth, inflation, rates, rupee, oil and fund flows.",
+   "url": ""
+  },
+  {
+   "title": "Company data",
+   "desc": "Our working numbers on the companies we study.",
+   "url": ""
+  }
+ ]
 }
