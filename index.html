@@ -52,6 +52,7 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline}
 nav .btn{min-height:38px;font-size:14px;padding:0 14px}
 /* left-hand menu on wide screens */
 nav .links .side{display:none}
+nav .links a.btn{order:1}
 @media(min-width:1100px){
 body{padding-left:232px}
 nav{position:fixed;top:0;left:0;bottom:0;width:232px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px;padding:16px 12px;border-bottom:0;border-right:1.5px solid var(--ink);background:var(--card);overflow-y:auto}
@@ -68,15 +69,16 @@ nav .links a i svg{width:17px;height:17px;fill:none;stroke:#1d1a16;stroke-width:
 nav .links a em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
 nav .links a.on em{color:var(--bg)}
 nav .links .head{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:12px 10px 4px}
-nav .links .btn{justify-content:center;margin-top:auto;color:var(--bg)}
-nav .links .btn:hover{background:var(--ink)}
+nav .links a.btn{order:0;justify-content:flex-start;min-height:0;padding:8px 10px;margin:0;background:none;color:inherit;border:0;border-radius:10px;box-shadow:none;font:inherit;transform:none}
+nav .links a.btn:hover{background:var(--bg)}
+nav .links a.btn.on{background:var(--ink);color:var(--bg)}
 }
 .demo{margin:14px max(5vw,16px) 0;max-width:1180px}
 @media(min-width:1240px){.demo{margin-inline:auto}}
 </style>
 <nav>
   <a class="brand" href="#top" style="font-family:Poppins,Nunito,sans-serif"><svg width="40" height="28" viewBox="244 304 208 148" aria-hidden="true"><path d="M258 418L290 353L336 439L392 335L438 415" fill="none" stroke="#1d1a16" stroke-width="23" stroke-linejoin="round"/><circle cx="392" cy="335" r="21" fill="#ffe600" stroke="#1d1a16" stroke-width="11"/></svg><span><span style="font-weight:600">Morax</span> <span style="font-weight:300">Research</span></span></a>
-  <div class="links"><a class="side" href="#top"><i class="side" style="background:#ffe600"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></i>Home</a><span class="side head">Portfolio</span><a href="#holdings"><i class="side" style="background:#cfe2ff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></i>Holdings<em class="side" id="c-hold"></em></a><a href="#trades"><i class="side" style="background:#ffd6c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i>Trades<em class="side" id="c-trade"></em></a><a href="#stocks"><i class="side" style="background:#bdebd2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Stocks<em class="side" id="c-stock"></em></a><span class="side head">More</span><a href="#resources"><i class="side" style="background:#ffe9a8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></i>Resources</a><a href="#how"><i class="side" style="background:#e2d8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i>How it works</a><a href="#about"><i class="side" style="background:#ffd3e6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></i>About</a><a class="btn" href="#sealed"><i class="side" style="background:#ffe600"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>Proof</a></div>
+  <div class="links"><a class="side" href="#top"><i class="side" style="background:#ffe600"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></i>Home</a><span class="side head">Portfolio</span><a href="#holdings"><i class="side" style="background:#cfe2ff"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></i>Holdings<em class="side" id="c-hold"></em></a><a href="#trades"><i class="side" style="background:#ffd6c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></i>Trades<em class="side" id="c-trade"></em></a><a href="#stocks"><i class="side" style="background:#bdebd2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Stocks<em class="side" id="c-stock"></em></a><a class="btn" href="#sealed"><i class="side" style="background:#ffe600"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>Proof</a><span class="side head">More</span><a href="#resources"><i class="side" style="background:#ffe9a8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></i>Resources</a><a href="#how"><i class="side" style="background:#e2d8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i>How it works</a><a href="#about"><i class="side" style="background:#ffd3e6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></i>About</a></div>
 </nav>
 <div class="demo" id="demo" hidden><span class="pill" style="background:var(--peach)">Sample data</span> <span class="small">This preview uses two example trades dated 27 Nov 2026 to show how the site works. They are not real trades.</span></div>
 
@@ -329,7 +331,7 @@ function counts(){
   const net={};for(const t of D.trades)net[t.t]=(net[t.t]||0)+(t.act==='BUY'?1:-1)*t.qty;
   $('c-hold').textContent=Object.values(net).filter(q=>q>0).length;$('c-trade').textContent=D.trades.length;$('c-stock').textContent=D.stocks.length;
 }
-addEventListener('scroll',()=>{let id='top';for(const x of document.querySelectorAll('main .band[id]'))if(x.getBoundingClientRect().top<160)id=x.id;for(const a of document.querySelectorAll('nav .links a:not(.btn)'))a.classList.toggle('on',a.getAttribute('href')==='#'+id)},{passive:true});
+addEventListener('scroll',()=>{let id='top';for(const x of document.querySelectorAll('main .band[id]'))if(x.getBoundingClientRect().top<160)id=x.id;for(const a of document.querySelectorAll('nav .links a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id)},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('vline').value=D.trades[+b.dataset.i].line;location.hash='sealed';verify()});
 $('vbtn').addEventListener('click',verify);
 addEventListener('hashchange',route);
@@ -337,7 +339,7 @@ addEventListener('hashchange',route);
 fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;$('demo').hidden=!D.demo;$('cpct').textContent=D.costPct;$('bm').textContent=D.benchmark;
   $('upd').textContent='Last updated '+fmt(D.updated)+'.';
-  $('res').innerHTML=(D.resources||[]).map(r=>`<div class="panel"><h3>${esc(r.title)}</h3><p class="small mute" style="margin-bottom:12px">${esc(r.desc)}</p>${/^https:\/\//.test(r.url)?`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">Open →</a>`:'<span class="pill">Link coming soon</span>'}</div>`).join('');
+  $('res').innerHTML=(D.resources||[]).map(r=>`<div class="panel"><h3>${esc(r.title)}</h3><p class="small mute" style="margin-bottom:12px">${esc(r.desc)}</p>${/^https:\/\//.test(r.url)?`<a class="btn ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.button||'Open →')}</a>`:'<span class="pill">Link coming soon</span>'}</div>`).join('');
   hero();tables();counts();route();dispatchEvent(new Event('scroll'));
   const ro=new ResizeObserver(draw);ro.observe($('svg'));
 }).catch(()=>{$('lede').textContent='Could not load the portfolio data. Please refresh.'});

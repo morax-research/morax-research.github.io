@@ -21,6 +21,12 @@
  "stocks": [],
  "resources": [
   {
+   "title": "Valuation template",
+   "desc": "Our blank Excel model. Paste a company’s Screener export into the Data Sheet tab. Price, peer and shareholding tabs are filled separately. For learning, not advice.",
+   "url": "https://drive.google.com/uc?export=download&id=1JnDXEce89PL9QWsOaLKq6afN56YJ8Xij",
+   "button": "Download ↓"
+  },
+  {
    "title": "Macro tracker",
    "desc": "The economy numbers we follow: growth, inflation, rates, rupee, oil and fund flows.",
    "url": ""
