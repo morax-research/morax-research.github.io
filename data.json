@@ -1,6 +1,6 @@
 {
  "demo": false,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "start": {
   "date": "2026-12-28",
   "capital": 1000000
@@ -11,7 +11,12 @@
  "prices": {},
  "pricesDate": "2026-12-28",
  "series": [],
- "sealed": [],
+ "sealed": [
+  {
+   "d": "2026-12-29",
+   "code": "07163291da4e20f59eaa2b146bade532bf37b1b989768afcf82c81de7f6ada03"
+  }
+ ],
  "trades": [],
  "stocks": [],
  "resources": [
