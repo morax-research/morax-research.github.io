@@ -77,9 +77,9 @@ nav .btn{min-height:38px;font-size:14px;padding:0 14px}
 <section class="band hero" id="top">
   <div class="wrap grid">
     <div>
-      <div class="pills"><span class="pill"><span class="dot"></span>Paper portfolio</span><span class="pill m">₹10 lakh · Sealed trades · 30-day reveal</span></div>
+      <div class="pills"><span class="pill"><span class="dot"></span>Paper portfolio</span><span class="pill m">₹10 lakh · Sealed trades · Opened 35 days later</span></div>
       <h1 id="title">Can an <span class="mark">AI research desk</span> beat India's mutual funds?</h1>
-      <p class="lede" id="lede">₹10,00,000 of paper money, researched by Claude and approved by a human committee. Every trade is sealed with a code on the day it happens and shown in full 30 days later.</p>
+      <p class="lede" id="lede">₹10,00,000 of paper money, researched by Claude and approved by a human committee. Every trade is locked on the day it happens and opened 35 days later.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#holdings">See the portfolio →</a><a class="btn ghost" href="#how">How it works</a></div>
     </div>
     <div>
@@ -105,7 +105,7 @@ nav .btn{min-height:38px;font-size:14px;padding:0 14px}
 <section class="band" id="trades">
   <div class="wrap">
     <div class="kick" id="tkick">Trades</div>
-    <h2>Every trade, 30 days later</h2>
+    <h2>Every trade, 35 days later</h2>
     <p class="mute small">Filled at the official NSE closing price on the trade date. Quantity is the rupee amount divided by that price, rounded down. Costs of <span id="cpct"></span>% per trade come out of cash.</p>
     <div class="panel scroll"><table class="stack" id="ttab"><thead><tr><th>Date</th><th>Action</th><th>Stock</th><th class="n">Amount</th><th class="n">Quantity</th><th class="n">NSE close</th><th>Proof</th></tr></thead><tbody></tbody></table></div>
   </div>
@@ -123,11 +123,12 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <section class="band" id="sealed">
   <div class="wrap">
     <div class="kick">Sealed log</div>
-    <h2>Every trade, win or loss</h2>
-    <p class="mute small" style="max-width:70ch">This is an experiment, so we show all of it. Each trade is locked on the day and opened 30 days later, and the page checks that it was not changed.</p>
+    <h2>Locked today, opened later</h2>
+    <p class="mute small" style="max-width:70ch">Think of a sealed envelope. We write down each paper trade, lock it where everyone can see it, and open it 35 days later. We cannot change it in between. Every locked trade gets opened.</p>
     <div class="ver">
-      <div class="panel scroll"><table class="stack" id="stab"><thead><tr><th>Trade date</th><th>Code</th><th>Status</th></tr></thead><tbody></tbody></table></div>
-      <details class="panel"><summary style="cursor:pointer;font-weight:700">Check it yourself</summary>
+      <div id="scards"></div>
+      <details class="panel" id="checker" hidden><summary style="cursor:pointer;font-weight:700">How do I check this?</summary>
+        <p class="small mute">The fingerprint is made from the exact words of the trade. Change one letter and the fingerprint changes completely.</p>
         <p class="small mute">Paste a revealed trade line. Your browser works out its code and looks for it in the log. Nothing is sent anywhere.</p>
         <label for="vline" class="small" style="font-weight:600">Trade line</label>
         <textarea id="vline" spellcheck="false" placeholder="DATE|BUY|TICKER|INR AMOUNT|secret"></textarea>
@@ -150,8 +151,8 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <section class="band" id="stocks">
   <div class="wrap">
     <div class="kick" id="skick">Stocks</div>
-    <h2>Why we own each one</h2>
-    <p class="mute small" style="max-width:70ch">The thesis, what could go wrong and what would make us sell, in plain language. A page appears once the first trade in that stock is revealed. No price targets.</p>
+    <h2>Why we bought each one</h2>
+    <p class="mute small" style="max-width:70ch">Our reasons and the risks, in plain language, as a record of a past decision. A page appears only after a trade is opened. No price targets and no calls to buy or sell.</p>
     <div class="panel list" id="cards"></div>
   </div>
 </section>
@@ -177,9 +178,9 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
     <div class="steps">
       <div class="panel"><span class="pill m" style="margin-bottom:10px">Research</span><p class="small">Claude works as the analyst: macro data, screening, company and sector news, a risk check and bull, base and bear cases for every name.</p></div>
       <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--blue)">Committee</span><p class="small">A human investment committee approves, resizes or rejects each idea. Every decision has a written reason.</p></div>
-      <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--y);color:#1d1a16">Seal</span><p class="small">Before the market closes, the trade is written as one line (date, buy or sell, stock, rupee amount, a secret word) and its code is posted here and on X.</p></div>
+      <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--y);color:#1d1a16">Seal</span><p class="small">Before the market closes, the trade is written as one line (date, buy or sell, stock, rupee amount, a secret word) and its fingerprint is posted here and on X.</p></div>
       <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--peach)">Fill</span><p class="small">The trade fills at the official NSE closing price that day, which anyone can look up, so no one can pick a convenient price.</p></div>
-      <div class="panel"><span class="pill m" style="margin-bottom:10px">Reveal</span><p class="small">30 days later the full line appears. Anyone can check it produces the code posted on the trade date.</p></div>
+      <div class="panel"><span class="pill m" style="margin-bottom:10px">Reveal</span><p class="small">35 days later the full line appears. Anyone can check it matches the fingerprint posted on the trade date.</p></div>
     </div>
     <p class="small" style="margin-top:22px">Portfolio rules: long only, no borrowing, at most 15% in one stock and 20% in one sector. Benchmark: <span id="bm"></span>.</p>
   </div>
@@ -206,7 +207,7 @@ code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <style>footer{border-top:1.5px solid var(--ink);font-size:14px}footer p{max-width:80ch}</style>
 <footer class="band">
   <div class="wrap">
-    <p><b>Not investment advice.</b> Morax Research runs a paper portfolio for education and research. No real money is invested. We are not registered with SEBI as an investment adviser or research analyst, we give no price targets, and nothing here is a recommendation to buy or sell. Trades are shown 30 days after they happen. Past results do not predict future results.</p>
+    <p><b>Not investment advice.</b> Morax Research runs a paper portfolio for education and research. No real money is invested. We are not registered with SEBI as an investment adviser or research analyst, we give no price targets, and nothing here is a recommendation to buy or sell. Trades are shown 35 days after they happen. We earn nothing from this: no fees, ads or sponsors. Past results do not predict future results.</p>
     <p class="mute" id="upd"></p>
   </div>
 </footer>
@@ -260,10 +261,11 @@ function tables(){
   const st=Object.fromEntries(D.stocks.map(s=>[s.t,s]));
   const held=Object.values(pos).filter(p=>p.qty>0);
   const total=D.start.capital*(D.series.at(-1)?.[1]??100)/100;
+  const fresh=Date.now()-Date.parse(D.pricesDate)<31*864e5;
   $('hkick').textContent=`${held.length} revealed`;$('tkick').textContent=`${T.length} trades`;$('skick').textContent=`${D.stocks.length} stocks`;
-  $('hnote').textContent=held.length?`Revealed positions at the NSE close on ${fmt(D.pricesDate)}. Trades from the last ${D.delayDays} days are sealed and not shown here.`:'No positions revealed yet. The first trades appear 30 days after they are made.';
+  $('hnote').textContent=held.length?`Revealed positions at the NSE close on ${fmt(D.pricesDate)}. Trades from the last ${D.delayDays} days are locked and not shown here. Stock prices are shown only when more than a month old.`:'No positions revealed yet. The first trades appear 35 days after they are made.';
   $('htab').tBodies[0].innerHTML=held.length?held.map(p=>{const px=D.prices[p.t],avg=p.cost/p.qty,g=(px/avg-1)*100,w=p.qty*px/total*100;
-    return `<tr><td><a href="#stock-${esc(p.t.toLowerCase())}">${esc(p.name)}</a></td><td>${esc(st[p.t]?.bucket??'')}</td><td class="n">${p.qty.toLocaleString('en-IN')}</td><td class="n">${inr(avg,2)}</td><td class="n">${inr(px,2)}</td><td class="n ${cls(g)}">${pct(g)}</td><td class="n">${w.toFixed(1)}%</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">Nothing revealed yet.</td></tr>`;
+    return `<tr><td><a href="#stock-${esc(p.t.toLowerCase())}">${esc(p.name)}</a></td><td>${esc(st[p.t]?.bucket??'')}</td><td class="n">${p.qty.toLocaleString('en-IN')}</td><td class="n">${inr(avg,2)}</td><td class="n">${fresh?'—':inr(px,2)}</td><td class="n ${fresh?'':cls(g)}">${fresh?'—':pct(g)}</td><td class="n">${fresh?'—':w.toFixed(1)+'%'}</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">Nothing revealed yet.</td></tr>`;
   $('ttab').tBodies[0].innerHTML=T.length?T.map((t,i)=>`<tr><td>${esc(fmt(t.d))}</td><td>${esc(t.act)}</td><td><a href="#stock-${esc(t.t.toLowerCase())}">${esc(t.name)}</a></td><td class="n">${inr(t.amt)}</td><td class="n">${Number(t.qty).toLocaleString('en-IN')}</td><td class="n">${inr(t.price,2)}</td><td id="v${i}">Checking…</td></tr>`).join(''):`<tr><td colspan="7" class="mute">No trades revealed yet.</td></tr>`;
   const link=s=>/^https:\/\/(x|twitter)\.com\//.test(s?.x||'')?` <a class="small" href="${esc(s.x)}" target="_blank" rel="noopener">See proof</a>`:'';
   T.forEach((t,i)=>sha(t.line).then(c=>{
@@ -273,14 +275,16 @@ function tables(){
   }));
   const revealed=new Set();
   Promise.all(T.map(t=>sha(t.line).then(c=>revealed.add(c)))).then(()=>{
-    $('stab').tBodies[0].innerHTML=D.sealed.length?D.sealed.map(s=>{const r=revealed.has(s.code);const due=addDays(s.d,D.delayDays);
-      return `<tr><td>${esc(fmt(s.d))}</td><td><code>${esc(s.code)}</code></td><td>${r?'<span class="ok">✓ Opened, code matches</span>'+link(s):'<span class="wait">Sealed until '+esc(due.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</span>'+link(s)}</td></tr>`}).join(''):`<tr><td colspan="3" class="mute">No trades sealed yet.</td></tr>`});
+    $('checker').hidden=!revealed.size;
+    $('scards').innerHTML=D.sealed.length?D.sealed.map((x,i)=>{const open=revealed.has(x.code),due=addDays(x.d,D.delayDays),left=Math.ceil((due-Date.now())/864e5);
+      return `<div class="panel" style="margin-bottom:14px"><p style="margin:0 0 8px"><b>Trade #${i+1}</b> ${open?'<span class="ok">✓ Opened and checked</span>':'<span class="wait">🔒 Locked</span>'}${link(x)}</p><p style="margin:0">Locked on <b>${esc(fmt(x.d))}</b><br>${open?'What we wrote is in the trade list above.':'Opens on <b>'+esc(due.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}))+'</b>'+(left>0?' ('+left+' days to go)':'')}</p><details style="margin-top:8px"><summary class="small" style="cursor:pointer">Show fingerprint</summary><code>${esc(x.code)}</code></details></div>`}).join(''):'<p class="mute">No trades locked yet.</p>'});
   $('cards').innerHTML=D.stocks.length?D.stocks.map((s,i)=>`<a href="#stock-${esc(s.t.toLowerCase())}"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="badge" style="background:${bucketBg[s.bucket]||'var(--card)'}">${esc(s.name[0])}</span><span><h3>${esc(s.name)}</h3><span class="s">${esc(s.bucket)} · ${esc(s.sector)}</span></span><span class="go" aria-hidden="true">→</span></a>`).join(''):'<p class="mute" style="margin:0">Thesis pages appear here once trades are revealed.</p>';
 }
 
 async function verify(){
   const line=$('vline').value.replace(/\r?\n$/,'');
   if(!line){$('vres').textContent='Paste a trade line first.';return}
+  if(/^[0-9a-f]{64}$/i.test(line.trim())){$('vres').textContent='That is the fingerprint. Paste the trade line shown in the trade list instead.';return}
   const c=await sha(line),hit=D.sealed.find(s=>s.code===c);
   $('vres').innerHTML=hit?`<span class="ok">Match</span> Sealed on ${esc(fmt(hit.d))}.<br><code>${esc(c)}</code>`:`<span class="wait">No match</span> This code is not in the log. Check for extra spaces or a missing character.<br><code>${esc(c)}</code>`;
 }
@@ -294,9 +298,8 @@ function route(){
   $('tbody').innerHTML=`<p><a class="btn ghost" href="#stocks">← All stocks</a></p>
   <div class="pills" style="margin-top:22px"><span class="pill" style="background:${bucketBg[s.bucket]||'var(--card)'}">${esc(s.bucket)}</span><span class="pill">${esc(s.sector)}</span></div>
   <h1>${esc(s.name)}</h1><p style="font-size:18px">${esc(s.summary)}</p>
-  <div class="panel"><h2>Why we own it</h2><ul>${li(s.why)}</ul></div>
+  <div class="panel"><h2>Why we bought it</h2><ul>${li(s.why)}</ul></div>
   <div class="panel"><h2>What could go wrong</h2><ul>${li(s.risks)}</ul></div>
-  <div class="panel"><h2>What would make us sell</h2><ul>${li(s.sell)}</ul></div>
   <p class="small mute">${buys.map(t=>`${esc(t.act)} ${Number(t.qty).toLocaleString('en-IN')} at ${inr(t.price,2)} on ${esc(fmt(t.d))}`).join(' · ')}</p>`;
   scrollTo(0,0);
 }
