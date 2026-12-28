@@ -1,0 +1,17 @@
+{
+ "demo": false,
+ "updated": "2026-12-28",
+ "start": {
+  "date": "2026-12-28",
+  "capital": 1000000
+ },
+ "delayDays": 30,
+ "costPct": 0.12,
+ "benchmark": "Nifty 50 (Nifty BeES ETF price)",
+ "prices": {},
+ "pricesDate": "2026-12-28",
+ "series": [],
+ "sealed": [],
+ "trades": [],
+ "stocks": []
+}

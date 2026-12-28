@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morax Research</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='244 274 208 208'%3E%3Crect x='244' y='274' width='208' height='208' rx='40' fill='%23fbf5e9'/%3E%3Cpath d='M258 418L290 353L336 439L392 335L438 415' fill='none' stroke='%231d1a16' stroke-width='26' stroke-linejoin='round'/%3E%3Ccircle cx='392' cy='335' r='24' fill='%23ffe600' stroke='%231d1a16' stroke-width='12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap">
+<meta name="claude:search" content="A public scoreboard for an AI-run paper portfolio of Indian stocks, compared with the Nifty 50. Visitors see the portfolio value chart, revealed holdings and trades, a log of sealed trade codes with a tool to verify them, and a plain-language thesis page for each stock. Warm cream background, rounded bold headings, outlined panels with chunky offset shadows and pill tags, in the style of a friendly browser-tools site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* One warm cream palette in every theme, like the reference style */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--y:#ffe600;--bg:#fbf5e9;--card:#fffdf7;--ink:#1d1a16;--mute:#6b6358;--line:#e8dfcd;--mint:#bdebd2;--blue:#cfe2ff;--peach:#ffd6c7;--up:#127a45;--dn:#c0331f;--sh:#1d1a16}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:19px}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--sh);padding:clamp(14px,2.4vw,24px)}
+.mark{background:var(--y);color:#1d1a16;border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;background:var(--card)}
+.pill.m{background:var(--mint)}.dot{width:8px;height:8px;border-radius:50%;background:#1f9d55}
+.kick{font-size:14px;font-weight:650;color:var(--mute);margin-bottom:6px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:650;font-size:13px;color:var(--mute)}
+td.n,th.n{text-align:right}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px ui-rounded,Nunito,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--y);cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink);display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px ui-rounded,Nunito,sans-serif}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:600;margin-left:auto;align-items:center}
+nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline}
+nav .btn{min-height:38px;font-size:14px;padding:0 14px}
+.demo{margin:14px max(5vw,16px) 0;max-width:1180px}
+@media(min-width:1240px){.demo{margin-inline:auto}}
+</style>
+<nav>
+  <a class="brand" href="#top" style="font-family:Poppins,Nunito,sans-serif"><svg width="40" height="28" viewBox="244 304 208 148" aria-hidden="true"><path d="M258 418L290 353L336 439L392 335L438 415" fill="none" stroke="#1d1a16" stroke-width="23" stroke-linejoin="round"/><circle cx="392" cy="335" r="21" fill="#ffe600" stroke="#1d1a16" stroke-width="11"/></svg><span><span style="font-weight:600">Morax</span> <span style="font-weight:300">Research</span></span></a>
+  <div class="links"><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#stocks">Stocks</a><a href="#how">How it works</a><a class="btn" href="#sealed">Check a trade</a></div>
+</nav>
+<div class="demo" id="demo" hidden><span class="pill" style="background:var(--peach)">Sample data</span> <span class="small">This preview uses two example trades dated 27 Nov 2026 to show how the site works. They are not real trades.</span></div>
+
+<main id="main">
+<style>
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,48px);align-items:start}
+.hero p.lede{font-size:clamp(16px,1.6vw,18px);max-width:56ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.fig{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px}
+.fig b{display:block;font:800 clamp(24px,3vw,32px)/1.1 ui-rounded,Nunito,sans-serif}
+.fig span{font-size:13px;color:var(--mute);font-weight:600}
+.fig.hi{background:var(--y);color:#1d1a16}.fig.hi span{color:#4a4436}
+.chart svg{display:block;width:100%;height:clamp(230px,30vw,330px)}
+.legend{display:flex;gap:16px;font-size:13px;font-weight:600;margin-bottom:6px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+@media(max-width:880px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <div class="pills"><span class="pill"><span class="dot"></span>Paper portfolio</span><span class="pill m">₹10 lakh · Sealed trades · 30-day reveal</span></div>
+      <h1 id="title">Can an <span class="mark">AI research desk</span> beat India's mutual funds?</h1>
+      <p class="lede" id="lede">₹10,00,000 of paper money, researched by Claude and approved by a human committee. Every trade is sealed with a code on the day it happens and shown in full 30 days later.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#holdings">See the portfolio →</a><a class="btn ghost" href="#how">How it works</a></div>
+    </div>
+    <div>
+      <figure class="panel chart" style="margin:0">
+        <div class="legend"><span><i style="background:var(--ink)"></i>Morax</span><span><i style="background:#a59c8c"></i>Nifty 50</span></div>
+        <svg id="svg" role="img" aria-label="Portfolio value against the Nifty 50, indexed to 100 at the start"></svg>
+        <figcaption class="small mute" id="cap" style="padding-top:6px"></figcaption>
+      </figure>
+      <div class="figs" id="figs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="holdings" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kick" id="hkick">Holdings</div>
+    <h2 id="htitle">What we own</h2>
+    <p class="mute small" id="hnote"></p>
+    <div class="panel scroll"><table class="stack" id="htab"><thead><tr><th>Stock</th><th>Bucket</th><th class="n">Quantity</th><th class="n">Buy price</th><th class="n">Last price</th><th class="n">Gain</th><th class="n">Weight</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="trades">
+  <div class="wrap">
+    <div class="kick" id="tkick">Trades</div>
+    <h2>Every trade, 30 days later</h2>
+    <p class="mute small">Filled at the official NSE closing price on the trade date. Quantity is the rupee amount divided by that price, rounded down. Costs of <span id="cpct"></span>% per trade come out of cash.</p>
+    <div class="panel scroll"><table class="stack" id="ttab"><thead><tr><th>Date</th><th>Action</th><th>Stock</th><th class="n">Amount</th><th class="n">Quantity</th><th class="n">NSE close</th><th>Check</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<style>
+.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+textarea{width:100%;min-height:96px;font:15px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+#vres{margin-top:14px;font-weight:600}
+.ok{display:inline-block;background:var(--mint);border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:650;color:var(--ink)}
+.wait{display:inline-block;background:var(--peach);border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:650}
+@media(max-width:880px){.ver{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sealed">
+  <div class="wrap">
+    <div class="kick">Sealed log</div>
+    <h2>Proof we didn't pick winners later</h2>
+    <p class="mute small" style="max-width:70ch">On each trade day we post a SHA-256 code of the trade line before the market closes. The line itself appears 30 days later. Change one letter and the code no longer matches.</p>
+    <div class="ver">
+      <div class="panel scroll"><table class="stack" id="stab"><thead><tr><th>Trade date</th><th>Code</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <div class="panel">
+        <h3>Check a trade yourself</h3>
+        <p class="small mute">Paste a revealed trade line. Your browser works out its code and looks for it in the log. Nothing is sent anywhere.</p>
+        <label for="vline" class="small" style="font-weight:600">Trade line</label>
+        <textarea id="vline" spellcheck="false" placeholder="DATE|BUY|TICKER|INR AMOUNT|secret"></textarea>
+        <div style="margin-top:12px"><button class="btn" id="vbtn">Check code</button></div>
+        <div id="vres" aria-live="polite"></div>
+        <p class="small mute" style="margin-bottom:0">Any SHA-256 tool gives the same answer, for example <code>echo -n "line" | sha256sum</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.list a{display:grid;grid-template-columns:2.6em 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.list a:last-child{border-bottom:0}
+.list a:hover h3{text-decoration:underline}
+.num{font:600 17px ui-monospace,Menlo,monospace;color:var(--mute)}
+.badge{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--ink);display:grid;place-items:center;font:800 15px ui-rounded,Nunito,sans-serif}
+.list h3{margin:0;font-size:18px}.list span.s{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.list a{grid-template-columns:40px minmax(0,1fr)}.list .num,.list .go{display:none}}
+</style>
+<section class="band" id="stocks">
+  <div class="wrap">
+    <div class="kick" id="skick">Stocks</div>
+    <h2>Why we own each one</h2>
+    <p class="mute small" style="max-width:70ch">The thesis, what could go wrong and what would make us sell, in plain language. A page appears once the first trade in that stock is revealed. No price targets.</p>
+    <div class="panel list" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.steps .panel h3{margin-bottom:.3em}
+.steps .panel p{margin:0}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="kick">How it works</div>
+    <h2>Five steps for every trade</h2>
+    <div class="steps">
+      <div class="panel"><span class="pill m" style="margin-bottom:10px">Research</span><p class="small">Claude works as the analyst: macro data, screening, company and sector news, a risk check and bull, base and bear cases for every name.</p></div>
+      <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--blue)">Committee</span><p class="small">A human investment committee approves, resizes or rejects each idea. Every decision has a written reason.</p></div>
+      <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--y);color:#1d1a16">Seal</span><p class="small">Before the market closes, the trade is written as one line (date, buy or sell, stock, rupee amount, a secret word) and its code is posted here and on X.</p></div>
+      <div class="panel"><span class="pill" style="margin-bottom:10px;background:var(--peach)">Fill</span><p class="small">The trade fills at the official NSE closing price that day, which anyone can look up, so no one can pick a convenient price.</p></div>
+      <div class="panel"><span class="pill m" style="margin-bottom:10px">Reveal</span><p class="small">30 days later the full line appears. Anyone can check it produces the code posted on the trade date.</p></div>
+    </div>
+    <p class="small" style="margin-top:22px">Portfolio rules: long only, no borrowing, at most 15% in one stock and 20% in one sector. Benchmark: <span id="bm"></span>.</p>
+  </div>
+</section>
+</main>
+
+<style>
+.thesis{max-width:820px}
+.thesis ul{padding-left:20px;margin-top:0}.thesis li{margin-bottom:8px}
+.thesis .panel{margin-bottom:18px}
+.thesis .panel h2{font-size:22px}
+</style>
+<section class="band" id="thesis" hidden><div class="wrap thesis" id="tbody"></div></section>
+
+<style>footer{border-top:1.5px solid var(--ink);font-size:14px}footer p{max-width:80ch}</style>
+<footer class="band">
+  <div class="wrap">
+    <p><b>Not investment advice.</b> Morax Research runs a paper portfolio for education and research. No real money is invested. We are not registered with SEBI as an investment adviser or research analyst, we give no price targets, and nothing here is a recommendation to buy or sell. Trades are shown 30 days after they happen. Past results do not predict future results.</p>
+    <p class="mute" id="upd"></p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const inr=(v,d=0)=>'₹'+Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>(v>=0?'+':'')+v.toFixed(2)+'%';
+const cls=v=>v>=0?'up':'dn';
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>day(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const addDays=(s,n)=>{const t=day(s);t.setDate(t.getDate()+n);return t};
+const bucketBg={Core:'var(--blue)',Satellite:'var(--peach)',Tactical:'var(--mint)'};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let D;
+
+function hero(){
+  const s=D.series,last=s[s.length-1];
+  const p=last?last[1]-100:0,n=last?last[2]-100:0,diff=p-n;
+  const val=D.start.capital*(last?last[1]:100)/100;
+  if(last)$('title').innerHTML=`<span class="mark">${diff>=0?'Ahead of':'Behind'}</span> the Nifty 50 by ${esc(Math.abs(diff).toFixed(2))} points since ${esc(fmt(D.start.date))}`;
+  const figs=[[inr(val),'Portfolio value',1],[pct(p),'Return since start'],[pct(n),'Nifty 50, same days'],[String(D.sealed.length),'Trades sealed']];
+  $('figs').innerHTML=figs.map(f=>`<div class="fig${f[2]?' hi':''}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  $('cap').textContent=s.length?`Indexed to 100 on ${fmt(D.start.date)}. Last update ${fmt(D.updated)}.`:'The chart starts on the first trading day.';
+}
+
+function draw(){
+  const svg=$('svg'),w=svg.clientWidth,h=svg.clientHeight,s=D.series;
+  const ink=getComputedStyle(document.body).color;
+  if(!s.length||!w){svg.innerHTML=`<text x="8" y="30" fill="${ink}" font-size="15">Starts on the first trading day</text>`;return}
+  const vals=s.flatMap(r=>[r[1],r[2]]),lo=Math.min(...vals,100)-.5,hi=Math.max(...vals,100)+.5;
+  const L=4,R=82,T=10,B=24,X=i=>L+i*(w-L-R)/Math.max(s.length-1,1),Y=v=>T+(hi-v)*(h-T-B)/(hi-lo);
+  const path=k=>s.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(r[k]).toFixed(1)).join('');
+  const lp=s[s.length-1],ly1=Y(lp[1]),ly2=Y(lp[2]),gap=ly2-ly1,adj=Math.abs(gap)<18?(18-Math.abs(gap))/2*(gap>=0?1:-1):0;
+  svg.innerHTML=`<line x1="${L}" x2="${w-R}" y1="${Y(100)}" y2="${Y(100)}" stroke="#a59c8c" stroke-dasharray="4 5"/>
+  <text x="${w-R+8}" y="${Y(100)+4}" fill="#a59c8c" font-size="12">100</text>
+  <path d="${path(2)}" fill="none" stroke="#a59c8c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="${path(1)}" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${X(s.length-1)}" cy="${ly1}" r="5" fill="#ffe600" stroke="${ink}" stroke-width="2"/>
+  <text x="${w-R+8}" y="${ly1-adj+4}" font-size="13" font-weight="700" fill="${ink}">${lp[1].toFixed(1)}</text>
+  <text x="${w-R+8}" y="${ly2+adj+4}" font-size="13" fill="#a59c8c">${lp[2].toFixed(1)}</text>
+  <text x="${L}" y="${h-4}" fill="#a59c8c" font-size="12">${esc(fmt(s[0][0]))}</text>
+  <text x="${w-R}" y="${h-4}" fill="#a59c8c" font-size="12" text-anchor="end">${esc(fmt(lp[0]))}</text>`;
+}
+
+function tables(){
+  const T=D.trades,pos={};
+  for(const t of T){const p=pos[t.t]??={t:t.t,name:t.name,qty:0,cost:0};const sgn=t.act==='BUY'?1:-1;p.qty+=sgn*t.qty;p.cost+=sgn*t.qty*t.price}
+  const st=Object.fromEntries(D.stocks.map(s=>[s.t,s]));
+  const held=Object.values(pos).filter(p=>p.qty>0);
+  const total=D.start.capital*(D.series.at(-1)?.[1]??100)/100;
+  $('hkick').textContent=`${held.length} revealed`;$('tkick').textContent=`${T.length} trades`;$('skick').textContent=`${D.stocks.length} stocks`;
+  $('hnote').textContent=held.length?`Revealed positions at the NSE close on ${fmt(D.pricesDate)}. Trades from the last ${D.delayDays} days are sealed and not shown here.`:'No positions revealed yet. The first trades appear 30 days after they are made.';
+  $('htab').tBodies[0].innerHTML=held.length?held.map(p=>{const px=D.prices[p.t],avg=p.cost/p.qty,g=(px/avg-1)*100,w=p.qty*px/total*100;
+    return `<tr><td><a href="#stock-${esc(p.t.toLowerCase())}">${esc(p.name)}</a></td><td>${esc(st[p.t]?.bucket??'')}</td><td class="n">${p.qty.toLocaleString('en-IN')}</td><td class="n">${inr(avg,2)}</td><td class="n">${inr(px,2)}</td><td class="n ${cls(g)}">${pct(g)}</td><td class="n">${w.toFixed(1)}%</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">Nothing revealed yet.</td></tr>`;
+  $('ttab').tBodies[0].innerHTML=T.length?T.map((t,i)=>`<tr><td>${esc(fmt(t.d))}</td><td>${esc(t.act)}</td><td><a href="#stock-${esc(t.t.toLowerCase())}">${esc(t.name)}</a></td><td class="n">${inr(t.amt)}</td><td class="n">${Number(t.qty).toLocaleString('en-IN')}</td><td class="n">${inr(t.price,2)}</td><td><button class="btn ghost" style="min-height:36px;padding:0 12px;font-size:13px" data-i="${i}">Check</button></td></tr>`).join(''):`<tr><td colspan="7" class="mute">No trades revealed yet.</td></tr>`;
+  const revealed=new Set();
+  Promise.all(T.map(t=>sha(t.line).then(c=>revealed.add(c)))).then(()=>{
+    $('stab').tBodies[0].innerHTML=D.sealed.length?D.sealed.map(s=>{const r=revealed.has(s.code);const due=addDays(s.d,D.delayDays);
+      return `<tr><td>${esc(fmt(s.d))}</td><td><code>${esc(s.code)}</code></td><td>${r?'<span class="ok">Revealed · matches</span>':'<span class="wait">Sealed until '+esc(due.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</span>'}</td></tr>`}).join(''):`<tr><td colspan="3" class="mute">No trades sealed yet.</td></tr>`});
+  $('cards').innerHTML=D.stocks.length?D.stocks.map((s,i)=>`<a href="#stock-${esc(s.t.toLowerCase())}"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="badge" style="background:${bucketBg[s.bucket]||'var(--card)'}">${esc(s.name[0])}</span><span><h3>${esc(s.name)}</h3><span class="s">${esc(s.bucket)} · ${esc(s.sector)}</span></span><span class="go" aria-hidden="true">→</span></a>`).join(''):'<p class="mute" style="margin:0">Thesis pages appear here once trades are revealed.</p>';
+}
+
+async function verify(){
+  const line=$('vline').value.replace(/\r?\n$/,'');
+  if(!line){$('vres').textContent='Paste a trade line first.';return}
+  const c=await sha(line),hit=D.sealed.find(s=>s.code===c);
+  $('vres').innerHTML=hit?`<span class="ok">Match</span> Sealed on ${esc(fmt(hit.d))}.<br><code>${esc(c)}</code>`:`<span class="wait">No match</span> This code is not in the log. Check for extra spaces or a missing character.<br><code>${esc(c)}</code>`;
+}
+
+function route(){
+  const m=location.hash.match(/^#stock-([a-z0-9-]+)$/),s=m&&D.stocks.find(x=>x.t.toLowerCase()===m[1]);
+  $('main').hidden=!!s;$('thesis').hidden=!s;
+  if(!s)return;
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const buys=D.trades.filter(t=>t.t===s.t);
+  $('tbody').innerHTML=`<p><a class="btn ghost" href="#stocks">← All stocks</a></p>
+  <div class="pills" style="margin-top:22px"><span class="pill" style="background:${bucketBg[s.bucket]||'var(--card)'}">${esc(s.bucket)}</span><span class="pill">${esc(s.sector)}</span></div>
+  <h1>${esc(s.name)}</h1><p style="font-size:18px">${esc(s.summary)}</p>
+  <div class="panel"><h2>Why we own it</h2><ul>${li(s.why)}</ul></div>
+  <div class="panel"><h2>What could go wrong</h2><ul>${li(s.risks)}</ul></div>
+  <div class="panel"><h2>What would make us sell</h2><ul>${li(s.sell)}</ul></div>
+  <p class="small mute">${buys.map(t=>`${esc(t.act)} ${Number(t.qty).toLocaleString('en-IN')} at ${inr(t.price,2)} on ${esc(fmt(t.d))}`).join(' · ')}</p>`;
+  scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('vline').value=D.trades[+b.dataset.i].line;location.hash='sealed';verify()});
+$('vbtn').addEventListener('click',verify);
+addEventListener('hashchange',route);
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;$('demo').hidden=!D.demo;$('cpct').textContent=D.costPct;$('bm').textContent=D.benchmark;
+  $('upd').textContent='Last updated '+fmt(D.updated)+'.';
+  hero();tables();route();
+  const ro=new ResizeObserver(draw);ro.observe($('svg'));
+}).catch(()=>{$('lede').textContent='Could not load the portfolio data. Please refresh.'});
+}
+</script>
+</body>
+</html>
