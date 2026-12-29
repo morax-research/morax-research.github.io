@@ -28,8 +28,9 @@
   },
   {
    "title": "Macro tracker",
-   "desc": "The economy numbers we follow: growth, inflation, rates, rupee, oil and fund flows.",
-   "url": ""
+   "desc": "The economy numbers we follow, in charts: growth, inflation, rates, vehicles, UPI, fuel and trade.",
+   "url": "https://morax-research.github.io/macro.html",
+   "button": "Open charts →"
   },
   {
    "title": "Company data",
